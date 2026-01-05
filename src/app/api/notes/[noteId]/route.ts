@@ -4,7 +4,7 @@ import { ApiResponse } from "@/lib/response/ApiResponse";
 import Note from "@/models/Note";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function PATCH(request: NextRequest, { params }: { params: { noteId: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ noteId: string }> }) {
     try {
         const { noteId } = await params;
         const user = await verifyUserToken(request)
@@ -38,7 +38,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { noteId
     }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { noteId: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ noteId: string }> }) {
     try {
         const user = await verifyUserToken(request)
         const { noteId } = await params
@@ -65,7 +65,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { noteI
     }
 }
 
-export async function GET(request: NextRequest, { params }: { params: { noteId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ noteId: string }> }) {
     try {
         const { noteId } = await params;
         const user = await verifyUserToken(request)

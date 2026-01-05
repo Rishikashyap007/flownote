@@ -1,4 +1,5 @@
 import { CheckCircle2, Clock, Lock, Shield, Sparkles } from "lucide-react";
+import { ReactNode } from "react";
 
 export const DraftSafetyShowcase = () => (
   <section className="py-20 bg-white" id="features">
@@ -12,24 +13,25 @@ export const DraftSafetyShowcase = () => (
           Your Work, Always Protected
         </h2>
         <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-          Advanced auto-save technology that captures every keystroke, so you never lose progress—even if your browser crashes.
+          Advanced auto-save technology that captures every keystroke, so you
+          never lose progress—even if your browser crashes.
         </p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div className="order-2 lg:order-1">
           <div className="space-y-6">
-            <FeatureItem 
+            <FeatureItem
               icon={<Clock />}
               title="Real-Time Auto-Save"
               description="Every change is instantly saved to the cloud. No manual saving required, ever."
             />
-            <FeatureItem 
+            <FeatureItem
               icon={<Shield />}
               title="Version History"
               description="Access previous versions of your notes and restore them at any time with one click."
             />
-            <FeatureItem 
+            <FeatureItem
               icon={<Lock />}
               title="Offline-First Design"
               description="Continue working without internet. All changes sync automatically when you reconnect."
@@ -44,8 +46,13 @@ export const DraftSafetyShowcase = () => (
     </div>
   </section>
 );
+type FeatureItemProps = {
+  icon: ReactNode;
+  title: string;
+  description: string;
+};
 
-const FeatureItem = ({ icon, title, description }) => (
+const FeatureItem = ({ icon, title, description }: FeatureItemProps) => (
   <div className="flex space-x-4">
     <div className="flex-shrink-0 w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600">
       {icon}
@@ -79,14 +86,18 @@ const DraftSafetyMockup = () => (
         </div>
       </div>
     </div>
-    
+
     <div className="mt-6 bg-white rounded-lg p-4 border border-emerald-200 flex items-start space-x-3">
       <div className="flex-shrink-0">
         <CheckCircle2 className="w-5 h-5 text-emerald-600" />
       </div>
       <div>
-        <p className="text-sm text-slate-700 font-medium">Last saved: just now</p>
-        <p className="text-xs text-slate-500 mt-1">All changes are safely stored in the cloud</p>
+        <p className="text-sm text-slate-700 font-medium">
+          Last saved: just now
+        </p>
+        <p className="text-xs text-slate-500 mt-1">
+          All changes are safely stored in the cloud
+        </p>
       </div>
     </div>
   </div>

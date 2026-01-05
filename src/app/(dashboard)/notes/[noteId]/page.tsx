@@ -112,8 +112,8 @@ interface Note {
   content: string;
   owner: string;
   taskId?: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export default function NoteDetailPage() {
@@ -128,22 +128,26 @@ export default function NoteDetailPage() {
   const handleUpdateNote = async (data: UpdateNotePayload) => {
     try {
       await updateNote({ ...data, noteId: noteId });
-    setIsEditOpen(false);
-    toast.success("Note updated successfully");
-    await getNoteById(noteId);
+      setIsEditOpen(false);
+      toast.success("Note updated successfully");
+      await getNoteById(noteId);
     } catch (error) {
-       toast.error(error.apiError.message || "failed to update note")
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
 
   const handleDeleteNote = async () => {
     try {
       await deleteNote(noteId);
-    setIsDeleteOpen(false);
-    await getNoteById(noteId);
-    toast.success("Task deleted successfully");
+      setIsDeleteOpen(false);
+      await getNoteById(noteId);
+      toast.success("Task deleted successfully");
     } catch (error) {
-      toast.error(error.apiError.message || "failed to delete note")
+      toast.error(
+    typeof error === "string"
+      ? error
+      : "Failed to update note"
+  );
     }
   };
 

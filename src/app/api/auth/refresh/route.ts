@@ -5,12 +5,55 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken"
 import User from "@/models/User";
-import { genrateTokens } from "../login/route";
 
 // to refresh the accessToken by using the refresh token 
 // first we will get the refresh token from the cookies and decode that and and get hidden id from it 
 // then we will find the assoicted user using that id 
 // and then update thier refresh and accesstokens and again set them in the cookies
+export const generateTokens = async (id: string) => {
+  const user = await User.findById(id);
+
+  if (!user) {
+    throw new ApiError(404, "User not found while generating tokens");
+  }
+
+  const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
+  const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET;
+  const ACCESS_TOKEN_EXPIRY = process.env.ACCESS_TOKEN_EXPIRY;
+  const REFRESH_TOKEN_EXPIRY = process.env.REFRESH_TOKEN_EXPIRY;
+
+  if (
+    !ACCESS_TOKEN_SECRET ||
+    !REFRESH_TOKEN_SECRET ||
+    !ACCESS_TOKEN_EXPIRY ||
+    !REFRESH_TOKEN_EXPIRY
+  ) {
+    throw new Error("JWT environment variables are missing");
+  }
+
+  const accessToken = jwt.sign(
+    {
+      id: user._id.toString(),
+      email: user.email,
+    },
+    ACCESS_TOKEN_SECRET,
+    {
+      expiresIn: "1d",
+    }
+  );
+
+  const refreshToken = jwt.sign(
+    {
+      id: user._id.toString(),
+    },
+    REFRESH_TOKEN_SECRET,
+    {
+      expiresIn: "10d",
+    }
+  );
+
+  return { accessToken, refreshToken };
+};
 
 export async function POST(request: NextRequest) {
     await dbConnect();
@@ -22,7 +65,7 @@ export async function POST(request: NextRequest) {
             throw new ApiError(401, "Token is missing")
         }
 
-        const decodedToken = jwt.verify(inComingRefreshToken, process.env.REFRESH_TOKEN_SECRET!)
+        const decodedToken = jwt.verify(inComingRefreshToken, process.env.REFRESH_TOKEN_SECRET!) as { id: string }
 
         if (!decodedToken) {
             throw new ApiError(400, "Inalid or expired Token")
@@ -34,7 +77,7 @@ export async function POST(request: NextRequest) {
             throw new ApiError(404, "user not found")
         }
 
-        const { accessToken, refreshToken: newRefreshToken } = await genrateTokens(user._id)
+        const { accessToken, refreshToken: newRefreshToken } = await generateTokens(user._id)
 
         user.refreshToken = newRefreshToken;
         await user.save({ validateBeforeSave: false })

@@ -55,7 +55,7 @@ export default function RecentNotes() {
   const router = useRouter();
 
   useEffect(() => {
-    getNotes().then((res) => setNotes(res.data));
+    getNotes({}).then((res) => setNotes(res.data));
   }, []);
 
   return (

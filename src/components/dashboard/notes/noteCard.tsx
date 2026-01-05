@@ -36,7 +36,8 @@ const NoteCard = ({ note }: NoteCardProps) => {
       toast.success("Note updated successfully");
       await getNotes({});
     } catch (error) {
-      toast.error(error.apiError.message || "failed to update note");
+      // toast.error(error.apiError.message || "failed to update note");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
 
@@ -47,7 +48,8 @@ const NoteCard = ({ note }: NoteCardProps) => {
       await getNotes({});
       toast.success("Task deleted successfully");
     } catch (error) {
-      toast.error(error.apiError.message || "failed to delete note");
+      // toast.error(error.apiError.message || "failed to delete note");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
   // Format date if available

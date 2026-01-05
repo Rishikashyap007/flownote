@@ -17,11 +17,15 @@ export interface CreateTaskPayload {
 
 }
 export interface UpdateTaskPayload {
-    taskId: string,
+    taskId?: string,
     title: string,
     content: string,
-    status?:"todo" | "in-progress" | "done"
+    status?:TaskStatus
 }
+
+
+export type TaskStatus = "todo" | "in-progress" | "done"
+
 
 export interface TaskListResponse {
     statusCode: number,
@@ -50,7 +54,7 @@ export interface createNotePayload {
     taskId?: string,
 }
 export interface UpdateNotePayload {
-    noteId: string
+    noteId?: string
     content: string,
 }
 

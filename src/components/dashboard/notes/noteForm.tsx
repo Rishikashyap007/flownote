@@ -73,7 +73,7 @@ const NoteForm = ({ initialData, onSubmit }: NoteFormProps) => {
     const stored = localStorage.getItem(DRAFT_KEY);
 
     if (stored) {
-      const parsed = JSON.parse(stored)
+      const parsed = JSON.parse(stored);
       setContent(parsed);
     }
   }, []);

@@ -94,21 +94,21 @@ import { CreateTaskPayload } from "@/types/task";
 import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
-import { ApiError } from "@/types/user";
 
 export default function TasksPage() {
   const dispatch = useAppDispatch();
-  const { taskList, loading, error } = useAppSelector((state) => state.task);
+  const { taskList, loading } = useAppSelector((state) => state.task);
 
   const [isOpen, setIsOpen] = useState(false);
 
   const fetchTasks = async () => {
     try {
-      await dispatch(getTasksThunk()).unwrap()
-            toast.success("Tasks Loaded SuccessFully!");
+      await dispatch(getTasksThunk()).unwrap();
+      toast.success("Tasks Loaded SuccessFully!");
     } catch (error) {
-      console.log(error ,"error in taks ");
-      toast.error(error.apiError.message || "failed to load tasks");
+      console.log(error, "error in taks ");
+      // toast.error(error.apiError.message || "failed to load tasks");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
 
@@ -122,8 +122,9 @@ export default function TasksPage() {
 
       setIsOpen(false);
       toast.success("Task created successfully!");
-    } catch (err) {
-      toast.error(err.apiError.message || "failed to create task");
+    } catch (error) {
+      // toast.error(err.apiError.message || "failed to create task");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
 

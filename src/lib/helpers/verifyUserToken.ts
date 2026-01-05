@@ -11,7 +11,7 @@ export const verifyUserToken = async (request: NextRequest) => {
             throw new ApiError(401, "Unauthorized access. Please log in again.")
         }
 
-        const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET!)
+        const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET!) as { id: string }
 
         if (!decodedToken) {
             throw new ApiError(404, "user not found")

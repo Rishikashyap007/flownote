@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import React, { useEffect, useState } from "react";
-import { Task } from "@/types/task";
+import { Task, TaskStatus } from "@/types/task";
 import {
   Select,
   SelectContent,
@@ -14,24 +14,27 @@ import {
 import RichTextEditor from "@/components/editor/richTextEditor";
 import { useDebounce } from "@/hooks/useDebounce";
 
-
 interface TaskFormProps {
   initialData?: Task | null;
-  onSubmit: (data: { title: string; content: string; status?: string }) => void;
+  onSubmit: (data: {
+    title: string;
+    content: string;
+    status?: TaskStatus;
+  }) => void;
 }
 
 const TaskForm = ({ initialData, onSubmit }: TaskFormProps) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [status, setStatus] = useState(initialData?.status ?? "todo");
+  const [status, setStatus] = useState<TaskStatus>(initialData?.status ?? "todo");
   const DRAFT_KEY = initialData?._id
     ? `draft:task:create:${initialData?._id}`
     : "draft:task:create";
 
   useEffect(() => {
     if (initialData) {
-      setTitle(initialData.title);
-      setContent(initialData.content);
+      setTitle(initialData.title ?? "");
+      setContent(initialData.content ?? "");
       setStatus(initialData.status);
     } else {
       setTitle("");
@@ -54,7 +57,7 @@ const TaskForm = ({ initialData, onSubmit }: TaskFormProps) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmit({ title, content, status });
-    localStorage.removeItem(DRAFT_KEY)
+    localStorage.removeItem(DRAFT_KEY);
   };
 
   // console.log(savedDraft, "checking debounce again");
@@ -77,7 +80,7 @@ const TaskForm = ({ initialData, onSubmit }: TaskFormProps) => {
       /> */}
       <RichTextEditor value={content} onChange={setContent} />
       {initialData && (
-        <Select value={status} onValueChange={(value) => setStatus(value)}>
+        <Select value={status} onValueChange={(value) => setStatus(value as TaskStatus)}>
           <SelectTrigger className="">
             <SelectValue placeholder="Status" />
           </SelectTrigger>

@@ -90,7 +90,12 @@ const HeroVisual = () => (
   </div>
 );
 
-const TaskItem = ({ completed, text }) => (
+type TaskItem ={
+  completed?:boolean,
+  text:string
+}
+
+const TaskItem = ({ completed, text }:TaskItem) => (
   <div className="flex items-center space-x-3">
     <div className={`w-5 h-5 rounded border-2 flex items-center justify-center ${
       completed ? 'bg-emerald-600 border-emerald-600' : 'border-slate-300'

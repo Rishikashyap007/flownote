@@ -1,4 +1,5 @@
 
+import { ApiError } from "@/lib/response/ApiError"
 import axiosClient from "./client"
 import { createNotePayload, NoteListResponse, NoteResponse, UpdateNotePayload } from "@/types/task"
 
@@ -9,7 +10,7 @@ export const createNote = async (payload: createNotePayload): Promise<NoteRespon
         const res = await axiosClient.post('/notes', payload)
         return res.data
     } catch (error) {
-        throw error;
+        throw (error as ApiError).message;
     }
 }
 export const getNotes = async (params: { taskId?: string, type?: string }): Promise<NoteListResponse> => {
@@ -19,7 +20,7 @@ export const getNotes = async (params: { taskId?: string, type?: string }): Prom
         })
         return res.data
     } catch (error) {
-        throw error;
+        throw (error as ApiError).message;
     }
 }
 export const updateNote = async ({ noteId, ...payload }: UpdateNotePayload): Promise<NoteResponse> => {
@@ -27,7 +28,7 @@ export const updateNote = async ({ noteId, ...payload }: UpdateNotePayload): Pro
         const res = await axiosClient.patch(`/notes/${noteId}`, payload)
         return res.data
     } catch (error) {
-        throw error;
+        throw (error as ApiError).message;
     }
 }
 export const deleteNote = async (noteId: string) => {
@@ -35,7 +36,7 @@ export const deleteNote = async (noteId: string) => {
         const res = await axiosClient.delete(`/notes/${noteId}`)
         return res.data
     } catch (error) {
-        throw error
+        throw (error as ApiError).message
     }
 }
 export const getNoteById = async (noteId: string): Promise<NoteResponse> => {
@@ -43,6 +44,6 @@ export const getNoteById = async (noteId: string): Promise<NoteResponse> => {
         const res = await axiosClient.get(`/notes/${noteId}`)
         return res.data
     } catch (error) {
-        throw error;
+        throw (error as ApiError).message;
     }
 }

@@ -4,6 +4,7 @@ import { loginUser, logoutUser } from "@/services/auth.services";
 import axiosClient from "@/services/client";
 import { AxiosError } from "axios";
 import { error } from "console";
+import { ApiError } from "@/lib/response/ApiError";
 
 interface AuthState {
     user: AuthUser | null,
@@ -26,15 +27,35 @@ const initialState: AuthState = {
     error: null
 }
 
-export const loginThunk = createAsyncThunk<AuthUser, loginUserPayload>("/auth/login", async (loginData, thunkAPI) => {
+export const loginThunk = createAsyncThunk<
+  AuthUser,
+  loginUserPayload,
+  { rejectValue: string }
+>(
+  "/auth/login",
+  async (loginData, thunkAPI) => {
     try {
-        const res = await loginUser(loginData)
-        return res.data
+      const res = await loginUser(loginData);
+      return res.data; // ✅ always return on success
     } catch (error) {
-        if (error instanceof AxiosError)
-            return thunkAPI.rejectWithValue(error.message || "Login failed")
+      // ✅ always reject on error
+      return thunkAPI.rejectWithValue(
+        (error as ApiError).message || "Login failed"
+      );
     }
-})
+  }
+);
+
+
+// export const loginThunk = createAsyncThunk<AuthUser, loginUserPayload>("/auth/login", async (loginData, thunkAPI) => {
+//     try {
+//         const res = await loginUser(loginData)
+//         return res.data
+//     } catch (error) {
+//         if (error instanceof AxiosError)
+//             return thunkAPI.rejectWithValue(error.message || "Login failed")
+//     }
+// })
 
 export const logoutThunk = createAsyncThunk("/auth/logout", async () => {
     const res = await logoutUser()

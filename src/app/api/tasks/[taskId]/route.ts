@@ -6,7 +6,7 @@ import Task from "@/models/Task";
 import { NextRequest, NextResponse } from "next/server";
 
 
-export async function PATCH(request: NextRequest, { params }: { params: { taskId: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ taskId: string }> }) {
     await dbConnect()
     try {
         const { taskId } = await params
@@ -44,7 +44,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { taskId
     }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { taskId: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ taskId: string }> }) {
     try {
         const { taskId } = await params
 

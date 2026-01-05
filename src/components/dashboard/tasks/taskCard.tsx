@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import Modal from "@/components/common/modal";
@@ -11,7 +9,7 @@ import { useAppDispatch } from "@/store/hook";
 import { deleteTaskThunk, updateTaskThunk } from "@/slices/taskSlice";
 import ConfirmDialog from "@/components/common/confirmDailog";
 import { Edit3, Trash2, CheckCircle2, Clock, AlertCircle } from "lucide-react";
-import parse from "html-react-parser"
+import parse from "html-react-parser";
 import { toast } from "sonner";
 interface TaskCardProps {
   task: Task;
@@ -19,15 +17,15 @@ interface TaskCardProps {
 
 const statusMeta: Record<
   Task["status"],
-  { 
-    label: string; 
-    accent: string; 
-    badge: string; 
+  {
+    label: string;
+    accent: string;
+    badge: string;
     icon: React.ReactNode;
     borderHover: string;
   }
 > = {
-  "todo": {
+  todo: {
     label: "To Do",
     accent: "bg-gradient-to-b from-slate-400 to-slate-500",
     badge: "bg-slate-50 text-slate-700 border border-slate-200",
@@ -41,7 +39,7 @@ const statusMeta: Record<
     icon: <Clock className="w-3.5 h-3.5" />,
     borderHover: "hover:border-amber-300",
   },
-  "done": {
+  done: {
     label: "Completed",
     accent: "bg-gradient-to-b from-emerald-500 to-emerald-600",
     badge: "bg-emerald-50 text-emerald-700 border border-emerald-200",
@@ -65,27 +63,29 @@ const TaskCard = ({ task }: TaskCardProps) => {
   //   await dispatch(deleteTaskThunk(task._id));
   //   setIsDeleteOpen(false);
   // };
-   const handleEditTask = async (data: UpdateTaskPayload) => {
-      try {
-        await dispatch(updateTaskThunk({ ...data, taskId: task._id })).unwrap();
-        setIsEditOpen(false);
-        toast.success("Task updated successfully");
-      } catch (error) {
-        console.log(error, "Error while updating task");
-        toast.error(error.apiError.message || "Failed to update task");
-      }
-    };
-  
-    const handleDeleteTask = async () => {
-      try {
-        await dispatch(deleteTaskThunk(task._id)).unwrap();
-        toast.success("Task deleted successfully");
-        router.push("/tasks");
-      } catch (error) {
-        console.log(error, "Error while deleting task");
-        toast.error(error.apiError.message || "Failed to delete task");
-      }
-    };
+  const handleEditTask = async (data: UpdateTaskPayload) => {
+    try {
+      await dispatch(updateTaskThunk({ ...data, taskId: task._id })).unwrap();
+      setIsEditOpen(false);
+      toast.success("Task updated successfully");
+    } catch (error) {
+      console.log(error, "Error while updating task");
+      // toast.error(error.apiError.message || "Failed to update task");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
+    }
+  };
+
+  const handleDeleteTask = async () => {
+    try {
+      await dispatch(deleteTaskThunk(task._id)).unwrap();
+      toast.success("Task deleted successfully");
+      router.push("/tasks");
+    } catch (error) {
+      console.log(error, "Error while deleting task");
+      // toast.error((erro.message || "Failed to delete task");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
+    }
+  };
 
   const meta = statusMeta[task.status];
 
@@ -160,9 +160,7 @@ const TaskCard = ({ task }: TaskCardProps) => {
             {parse(task.content)}
           </div>
         ) : (
-          <p className="text-sm italic text-slate-400">
-            No description added
-          </p>
+          <p className="text-sm italic text-slate-400">No description added</p>
         )}
         {/* Hover Effect Gradient Overlay */}
         <div className="absolute inset-0 bg-linear-to-br from-emerald-600/0 to-teal-600/0 group-hover:from-emerald-600/3 group-hover:to-teal-600/3 transition-all duration-300 pointer-events-none rounded-xl" />

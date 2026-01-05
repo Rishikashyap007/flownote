@@ -1,4 +1,5 @@
 import { AlertCircle, Layers, Lock } from "lucide-react";
+import { ReactNode } from "react";
 
 export const ProblemSolutionSection = () => (
   <section className="py-20 bg-gradient-to-b from-slate-50 to-emerald-50/30">
@@ -8,22 +9,23 @@ export const ProblemSolutionSection = () => (
           Solve Your Productivity Pain Points
         </h2>
         <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-          We've built solutions to the most common frustrations with task and note management.
+          We've built solutions to the most common frustrations with task and
+          note management.
         </p>
       </div>
 
       <div className="grid md:grid-cols-3 gap-8">
-        <ProblemSolutionCard 
+        <ProblemSolutionCard
           problem="Lost work due to crashes"
           solution="Auto-save every keystroke"
           icon={<AlertCircle className="w-6 h-6" />}
         />
-        <ProblemSolutionCard 
+        <ProblemSolutionCard
           problem="Scattered notes everywhere"
           solution="Unified, organized workspace"
           icon={<Layers className="w-6 h-6" />}
         />
-        <ProblemSolutionCard 
+        <ProblemSolutionCard
           problem="Data security concerns"
           solution="End-to-end encryption"
           icon={<Lock className="w-6 h-6" />}
@@ -33,7 +35,13 @@ export const ProblemSolutionSection = () => (
   </section>
 );
 
-const ProblemSolutionCard = ({ problem, solution, icon }) => (
+type ProblemCard = {
+  problem: string;
+  solution: string;
+  icon: ReactNode;
+};
+
+const ProblemSolutionCard = ({ problem, solution, icon }:ProblemCard) => (
   <div className="bg-white rounded-xl p-8 border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
     <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 mb-4">
       {icon}

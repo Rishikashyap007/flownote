@@ -107,7 +107,7 @@ export default function NotesPage() {
       setNotes(res.data);
     } catch (error) {
       console.log(error, "Error while fetching notes");
-      toast.error(error.apiError.message || "Failed to fetch notes");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     } finally {
       setLoading(false);
     }
@@ -125,7 +125,7 @@ export default function NotesPage() {
       toast.success("Note created successfully");
     } catch (error) {
       console.log(error, "Error while creating note");
-      toast.error(error.apiError.message || "Failed to create note");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
 

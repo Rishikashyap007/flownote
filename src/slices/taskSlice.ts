@@ -22,11 +22,11 @@ export const getTasksThunk = createAsyncThunk<Task[], void>("/get-tasks", async 
         console.log(res, "in slove");
         return res.data
     } catch (error) {
-        console.log(error, "error in thunk");
+        // console.log(error, "error in thunk");
         // if (error instanceof AxiosError) {
         //     return thunkAPI.rejectWithValue(error.message || "Login failed")
         // }
-        return thunkAPI.rejectWithValue(error);
+        return thunkAPI.rejectWithValue((error as ApiError).message);
     }
 })
 
@@ -35,11 +35,11 @@ export const createTaskThunk = createAsyncThunk<Task, CreateTaskPayload>("/creat
         const res = await createTask(taskFormData)
         return res.data;
     } catch (error) {
-        console.log(error.message, "error in thunk");
+        // console.log(error.message, "error in thunk");
         if (error instanceof AxiosError) {
             return thunkAPI.rejectWithValue(error.message || "Login failed")
         }
-        return thunkAPI.rejectWithValue(error || "Unexpected error");
+        return thunkAPI.rejectWithValue((error as ApiError).message || "Unexpected error");
     }
 })
 
@@ -52,7 +52,7 @@ export const updateTaskThunk = createAsyncThunk<Task, UpdateTaskPayload>("/updat
             if (error instanceof AxiosError) {
                 return thunkAPI.rejectWithValue(error.message || "Login failed")
             }
-            return thunkAPI.rejectWithValue(error || "Unexpected error");
+            return thunkAPI.rejectWithValue((error as ApiError).message || "Unexpected error");
         }
     })
 
@@ -64,7 +64,7 @@ export const deleteTaskThunk = createAsyncThunk<Task, string>("/delete-task", as
         if (error instanceof AxiosError) {
             return thunkAPI.rejectWithValue(error.message || "Login failed")
         }
-        return thunkAPI.rejectWithValue(error || "Unexpected error");
+        return thunkAPI.rejectWithValue((error as ApiError).message || "Unexpected error");
     }
 })
 
@@ -85,7 +85,7 @@ const taskSlice = createSlice({
             .addCase(getTasksThunk.rejected, (state, action) => {
                 state.loading = false;
                 // console.log(action.payload,"Error while get task in slice");
-                state.error = action.payload 
+                state.error = action.payload as ApiError | null
             })
             // create Task
             .addCase(createTaskThunk.fulfilled, (state, action) => {

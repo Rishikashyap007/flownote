@@ -78,7 +78,7 @@ export default function TaskDetailPage() {
       setIsNoteOpen(false);
     } catch (error) {
       console.log(error, "Error while creating note");
-      toast.error(error.apiError.message || "Failed to create note");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
   const handleEditTask = async (data: UpdateTaskPayload) => {
@@ -88,7 +88,8 @@ export default function TaskDetailPage() {
       toast.success("Task updated successfully");
     } catch (error) {
       console.log(error, "Error while updating task");
-      toast.error(error.apiError.message || "Failed to update task");
+      // toast.error(error.apiError.message || "Failed to update task");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
 
@@ -99,7 +100,8 @@ export default function TaskDetailPage() {
       router.push("/tasks");
     } catch (error) {
       console.log(error, "Error while deleting task");
-      toast.error(error.apiError.message || "Failed to delete task");
+      // toast.error(error.apiError.message || "Failed to delete task");
+      toast.error(typeof error === "string" ? error : "Failed to update note");
     }
   };
 
@@ -237,7 +239,7 @@ export default function TaskDetailPage() {
         description={`Are you sure you want to delete "${taskData.title}"?`}
         onCancel={() => setIsDeleteOpen(false)}
         onConfirm={() => {
-          dispatch(handleDeleteTask());
+          handleDeleteTask();
           router.push("/tasks");
         }}
       />

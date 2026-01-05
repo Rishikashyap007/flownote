@@ -1,4 +1,5 @@
 import { Github, Layers, Linkedin, Twitter } from "lucide-react";
+import { ReactNode } from "react";
 
 export const Footer = () => (
   <footer className="bg-slate-900 text-slate-400 py-12">
@@ -50,7 +51,12 @@ export const Footer = () => (
   </footer>
 );
 
-const FooterColumn = ({ title, links }) => (
+type FooterColumn ={
+  title:string,
+  links:string[]
+}
+
+const FooterColumn = ({ title, links }:FooterColumn) => (
   <div>
     <h4 className="text-white font-semibold mb-4">{title}</h4>
     <ul className="space-y-2 text-sm">
@@ -65,7 +71,10 @@ const FooterColumn = ({ title, links }) => (
   </div>
 );
 
-const SocialLink = ({ icon }) => (
+type SocialLinkProp ={
+  icon: ReactNode
+}
+const SocialLink = ({ icon }:SocialLinkProp) => (
   <a href="https://github.com/Rishikashyap007" className="hover:text-emerald-400 transition-colors">
     <div className="w-5 h-5">{icon}</div>
   </a>
